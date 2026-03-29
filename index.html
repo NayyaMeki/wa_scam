@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Data Nomor</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.item {
+  background: #1e293b;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-wa { background: #22c55e; }
+.btn-copy { background: #38bdf8; }
+
+#hasil {
+  margin-top: 15px;
+  padding: 15px;
+  background: #facc15;
+  color: black;
+  border-radius: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📱 Data Nomor</h2>
+
+<input type="text" id="search" placeholder="Cari nama / nomor...">
+<input type="text" id="cekNomor" placeholder="Tempel nomor di sini...">
+
+<div id="hasil">Hasil akan muncul di sini</div>
+
+<div id="list"></div>
+
+<script>
+const data = [
+["ELFANARDIANSYAH","628993452988"],
+["Affan","6281291080498"],
+["RIDWANADITYAKOESHARDYATMOKO","6289602699203"],
+["Muhammadandri","6283177687299"],
+["IQBALNURANAS","6281511168492"],
+["Ikwanpradana","6282345621173"],
+["Alvinkurniawan","6287847679195"],
+["iramayasefani","6289514619884"],
+["Andiakhmad","6283849605667"],
+["yudi","6282148010371"],
+["Alkiranaputri","6285399674919"],
+["Ridwanhadi","6285789917427"],
+["APRILIAABUBAKAR","6282292728915"],
+["AldiArdaniDwirayana","62882005447520"],
+["Ekojuliyanto","6289667295696"],
+["iswani","62895393714848"],
+["Muki","6285813606821"],
+["SANDYANDRIANNOOR","6283847050646"],
+["Septianbagussaputra","6281331712635"],
+["Roisaamshilantha","6285191443698"],
+["Supriyadi","6282256694611"],
+["MuhammadSuwardi","6288223324788"],
+["AmeliaAffahArasGandarum","6289672411725"],
+["MUNAWAROH","6287740062384"],
+["RABBISROHALI","6282283295644"],
+["Madetofik","62895404945700"],
+["Hendrik","6288211006399"],
+["Irnawati","6285880208281"],
+["Adeliamareta","6289647261524"],
+["Andrisuryanto","6285392253393"],
+["ARYAOKTIARDI","6281779814822"],
+["Damir","6287840206595"],
+["Yono","6283185276490"],
+["Cindyaudrizadalimunthe","6285840125043"],
+["IhsanFazri","6282251491017"],
+["Rahman","6285798874452"],
+["Muhroyhanalmuzzammil","6285757820069"],
+["SANDIPRAYOGO","6285664500307"],
+["MUFLIHULKHAIR","6283131797400"],
+["Wahyudipartono","6287738703986"],
+["RioAdiwinata","6282369689200"],
+["Yonatan","6285787403901"],
+["BahrumTahrim","6281294938499"],
+["DENISUPARMAN","6285817885423"],
+["Andripratama","6281211813572"],
+["Delmitas","6289516490777"],
+["Mochammadhasanmukmin","6289655720243"],
+["AjiAndriawan","6287813233775"],
+["Wulandari","6283861158012"],
+["Warsini","6288802520475"],
+["MohagungPrasetiyo","6288223353197"],
+["DimasRagil","6281617906129"],
+["Sutrisno","62887437532446"],
+["RudiHartono","6285813791750"],
+["Mukminah","6287874494615"],
+["MuhammadRizal","6283850915651"],
+["RAMADAN","6285967124283"],
+["Deviarmila","6283140781693"],
+["iskandardarianto","6281313312456"],
+["Masrilarisaputra","6282323576127"]
+];
+
+const list = document.getElementById("list");
+const hasil = document.getElementById("hasil");
+
+// render list
+function render(filter=""){
+  list.innerHTML = "";
+  data
+  .filter(d => d[0].toLowerCase().includes(filter) || d[1].includes(filter))
+  .forEach(d => {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    div.innerHTML = `
+      <span onclick="tampil('${d[0]}','${d[1]}')" style="cursor:pointer">${d[1]}</span>
+      <div>
+        <button class="btn-copy" onclick="copyNama('${d[0]}')">Copy</button>
+        <button class="btn-wa" onclick="bukaWA('${d[1]}')">WA</button>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+render();
+
+// tampil hasil
+function tampil(nama, nomor){
+  hasil.innerHTML = "Nama: " + nama + "<br>Nomor: " + nomor;
+}
+
+// copy nama
+function copyNama(nama){
+  navigator.clipboard.writeText(nama);
+  alert("Nama di copy: " + nama);
+}
+
+// buka wa
+function bukaWA(nomor){
+  window.open("https://wa.me/" + nomor, "_blank");
+}
+
+// search realtime
+document.getElementById("search").addEventListener("input", e => {
+  render(e.target.value.toLowerCase());
+});
+
+// cek nomor (paste)
+document.getElementById("cekNomor").addEventListener("input", e => {
+  const val = e.target.value;
+  const found = data.find(d => d[1].includes(val));
+
+  if(found){
+    hasil.innerHTML = `
+      Nama: ${found[0]} <br>
+      Nomor: ${found[1]} <br><br>
+      <button onclick="copyNama('${found[0]}')">Copy Nama</button>
+    `;
+  } else {
+    hasil.innerHTML = "Nomor tidak ditemukan";
+  }
+});
+</script>
+
+</body>
+</html>
